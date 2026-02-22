@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta property="og:title" content="Biblioteca de Jasmin">
+  <meta property="og:description" content="Descubre reseñas, recomendaciones y un catálogo romántico cuidadosamente seleccionado.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://i.imgur.com/KQoe7Zo.png"> <!-- substitua pela URL real -->
+  <meta property="og:image" content="https://i.imgur.com/KQoe7Zo.png"> <!-- substitua pela imagem real -->
+
+  <link rel="icon" type="image/png" href="logo.png">
+
+
+  <title>Biblioteca de Jasmin</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Open Sans', sans-serif;
+      background: #fff0f6;
+      color: #333;
+      line-height: 1.6;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+header {
+  background: linear-gradient(135deg, #d46a92, #e48fb0, #f2b6d0);
+  color: #fff;
+  padding: 1rem;
+  position: relative;
+}
+
+
+    /* Logo */
+    .logo {
+      max-height: 60px;
+      display: block;
+      margin: 0 auto;
+    }
+
+    /* Botón hamburguesa */
+    .menu-toggle {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      font-size: 2rem;
+      cursor: pointer;
+      display: none;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 0.5rem;
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: bold;
+      background: none; /* apenas texto */
+    }
+
+    nav a:hover { text-decoration: underline; }
+
+    .container { max-width: 1200px; margin: auto; padding: 1rem; }
+
+    section { margin-bottom: 2rem; }
+
+    section h2 { color: #d46a92; margin-bottom: 1rem; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 1rem;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .card img {
+      max-width: 100%;
+      border-radius: 5px;
+      margin-bottom: 0.5rem;
+    }
+
+    .stars span {
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: #ccc;
+    }
+
+    .stars span.active { color: #ff69b4; }
+
+    textarea {
+      width: 100%;
+      margin-top: 0.5rem;
+      padding: 0.5rem;
+      border-radius: 5px;
+      border: 1px solid #ddd;
+    }
+
+    button {
+      margin-top: 0.5rem;
+      background: linear-gradient(135deg, #d46a92, #e48fb0);
+      color: #fff;
+      border: none;
+      padding: 0.7rem 1.2rem;
+      border-radius: 30px;
+      cursor: pointer;
+      font-weight: bold;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s ease;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      background: linear-gradient(135deg, #e48fb0, #f2b6d0);
+    }
+
+footer {
+  background: linear-gradient(135deg, #d46a92, #e48fb0, #f2b6d0);
+  color: #fff;
+  text-align: center;
+  padding: 1rem;
+  margin-top: 2rem;
+  font-size: 1rem;
+  white-space: nowrap; /* força uma linha só */
+  overflow: hidden;
+  text-overflow: ellipsis; /* caso o texto seja muito longo */
+}
+
+/* Versão mobile */
+@media (max-width: 768px) {
+  footer {
+    padding: 0.5rem;       /* menos espaço */
+    font-size: 0.8rem;     /* fonte menor */
+    white-space: nowrap;   /* mantém em uma linha */
+  }
+}
+
+
+/* Estilos para mobile */
+@media (max-width: 768px) {
+  nav {
+    display: flex;              /* mantém flex sempre */
+    flex-direction: column;     /* força coluna */
+    align-items: flex-start;    /* alinha à esquerda */
+    max-height: 0;              /* recolhido */
+    overflow: hidden;           /* esconde conteúdo */
+    padding: 0 1rem;
+    transition: max-height 0.4s ease, padding 0.4s ease;
+    background: transparent;    /* transparente */
+  }
+  nav.active {
+    max-height: 300px;          /* altura suficiente para mostrar os links */
+    padding: 1rem;
+  }
+  .menu-toggle { display: block; }
+  .logo { margin: 0 auto; }
+}
+
+nav a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: bold;
+  background: none;
+  display: block;               /* cada link ocupa uma linha */
+  margin: 0.3rem 0;             /* espaço entre eles */
+}
+
+nav a:hover { text-decoration: underline; }
+    /* Desktop: logo à esquerda e menu à direita */
+    @media (min-width: 769px) {
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .logo { margin: 0; }
+      .menu-toggle { display: none; }
+      nav { margin-top: 0; }
+    }
+
+    /* Partículas */
+    .particle {
+      position: fixed;
+      width: 8px;
+      height: 8px;
+      background: #ff69b4;
+      border-radius: 50%;
+      pointer-events: none;
+      animation: explode 800ms forwards;
+    }
+
+    @keyframes explode {
+      from { transform: scale(1) translate(0,0); opacity: 1; }
+      to { transform: scale(0.5) translate(var(--x), var(--y)); opacity: 0; }
+    }
+
+.titulo-centralizado {
+  text-align: center;
+  color: #d46a92;
+  margin-bottom: 1rem;
+}    
+
+    
+#recomendaciones,
+#sobre {
+  width: 100%;              /* ocupa toda a largura */
+  max-width: 1200px;        /* mesma largura do catálogo */
+  margin: 2rem auto;        /* centraliza */
+  padding: 1rem;
+  background: #fff;         /* fundo branco para destacar */
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+#recomendaciones h2,
+#sobre h2 {
+  color: #d46a92;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+#recomendaciones ul {
+  list-style: none;
+  padding: 0;
+}
+
+#recomendaciones li {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #eee;
+  font-weight: 500;
+  color: #333;
+}
+
+#recomendaciones li:last-child {
+  border-bottom: none;
+}
+
+#sobre p {
+  text-align: justify;
+  color: #444;
+  line-height: 1.6;
+}
+  </style>
+</head>
+<body>
+  <header>
+    <img src="logo.png" alt="Logo Biblioteca de Jasmin" class="logo">
+    <span class="menu-toggle" onclick="toggleMenu()">☰</span>
+    <nav id="menu">
+      <a href="#catalogo">Catálogo</a>
+      <a href="#reseñas">Reseñas</a>
+      <a href="#recomendaciones">Recomendaciones</a>
+      <a href="#sobre">Sobre Jasmin</a>
+    </nav>
+  </header>
+
+  <div class="container">
+<section id="catalogo">
+  <h2 class="titulo-centralizado">Catálogo de Libros</h2>
+
+  <div class="grid">
+    <div class="card">
+      <img src="https://covers.openlibrary.org/b/id/8231856-L.jpg" alt="Orgullo y Prejuicio">
+      <h3>Orgullo y Prejuicio</h3>
+      <p>El clásico romántico de Jane Austen.</p>
+      <div class="stars" data-book="Orgullo y Prejuicio"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+      <textarea placeholder="Escribe tu comentario..." data-book="Orgullo y Prejuicio"></textarea>
+      <button onclick="guardarReseña('Orgullo y Prejuicio')">Guardar reseña</button>
+    </div>
+
+    <div class="card">
+      <img src="https://covers.openlibrary.org/b/id/8235116-L.jpg" alt="Romeo y Julieta">
+      <h3>Romeo y Julieta</h3>
+      <p>La tragedia romántica más famosa de Shakespeare.</p>
+      <div class="stars" data-book="Romeo y Julieta"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+      <textarea placeholder="Escribe tu comentario..." data-book="Romeo y Julieta"></textarea>
+      <button onclick="guardarReseña('Romeo y Julieta')">Guardar reseña</button>
+    </div>
+
+    <div class="card">
+      <img src="https://covers.openlibrary.org/b/id/10523366-L.jpg" alt="Anna Karenina">
+      <h3>Anna Karenina</h3>
+      <p>La apasionante historia de Tolstói sobre el amor y la tragedia.</p>
+      <div class="stars" data-book="Anna Karenina"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+      <textarea placeholder="Escribe tu comentario..." data-book="Anna Karenina"></textarea>
+      <button onclick="guardarReseña('Anna Karenina')">Guardar reseña</button>
+    </div>
+
+    <div class="card">
+      <img src="https://covers.openlibrary.org/b/id/10523367-L.jpg" alt="Cumbres Borrascosas">
+      <h3>Cumbres Borrascosas</h3>
+      <p>La intensa historia de amor y venganza de Emily Brontë.</p>
+      <div class="stars" data-book="Cumbres Borrascosas"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+      <textarea placeholder="Escribe tu comentario..." data-book="Cumbres Borrascosas"></textarea>
+      <button onclick="guardarReseña('Cumbres Borrascosas')">Guardar reseña</button>
+    </div>
+
+    <div class="card">
+      <img src="https://covers.openlibrary.org/b/id/10523368-L.jpg" alt="La Dama de las Camelias">
+      <h3>La Dama de las Camelias</h3>
+      <p>La conmovedora novela de Alexandre Dumas hijo.</p>
+      <div class="stars" data-book="La Dama de las Camelias"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+      <textarea placeholder="Escribe tu comentario..." data-book="La Dama de las Camelias"></textarea>
+      <button onclick="guardarReseña('La Dama de las Camelias')">Guardar reseña</button>
+    </div>
+
+    <div class="card">
+  <img src="https://covers.openlibrary.org/b/id/10523380-L.jpg" alt="La Bella y la Bestia">
+  <h3>La Bella y la Bestia</h3>
+  <p>Un cuento romántico clásico sobre el amor verdadero.</p>
+  <div class="stars" data-book="La Bella y la Bestia">
+    <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+  </div>
+  <textarea placeholder="Escribe tu comentario..." data-book="La Bella y la Bestia"></textarea>
+  <button onclick="guardarReseña('La Bella y la Bestia')">Guardar reseña</button>
+</div>
+
+<div class="card">
+  <img src="https://covers.openlibrary.org/b/id/10523381-L.jpg" alt="Amor en Manhattan">
+  <h3>Amor en Manhattan</h3>
+  <p>Una historia contemporánea de romance en la gran ciudad.</p>
+  <div class="stars" data-book="Amor en Manhattan">
+    <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+  </div>
+  <textarea placeholder="Escribe tu comentario..." data-book="Amor en Manhattan"></textarea>
+  <button onclick="guardarReseña('Amor en Manhattan')">Guardar reseña</button>
+</div>
+    <div class="card"><img src="https://covers.openlibrary.org/b/id/10523371-L.jpg" alt="Madame Bovary"><h3>Madame Bovary</h3><p>La novela de Gustave Flaubert sobre pasiones y desilusiones.</p><div class="stars" data-book="Madame Bovary"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div><textarea placeholder="Escribe tu comentario..." data-book="Madame Bovary"></textarea><button onclick="guardarReseña('Madame Bovary')">Guardar reseña</button></div>
+
+    <div class="card"><img src="https://covers.openlibrary.org/b/id/10523372-L.jpg" alt="El Amor en los Tiempos del Cólera"><h3>El Amor en los Tiempos del Cólera</h3><p>La obra romántica de Gabriel García Márquez.</p><div class="stars" data-book="El Amor en los Tiempos del Cólera"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div><textarea placeholder="Escribe tu comentario..." data-book="El Amor en los Tiempos del Cólera"></textarea><button onclick="guardarReseña('El Amor en los Tiempos del Cólera')">Guardar reseña</button></div>
+
+    <div class="card"><img src="https://covers.openlibrary.org/b/id/10523373-L.jpg" alt="La Sombra del Viento"><h3>La Sombra del Viento</h3><p>Una historia de amor y misterio en Barcelona.</p><div class="stars" data-book="La Sombra del Viento"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div><textarea placeholder="Escribe tu comentario..." data-book="La Sombra del Viento"></textarea><button onclick="guardarReseña('La Sombra del Viento')">Guardar reseña</button></div>
+
+    <div class="card"><img src="https://covers.openlibrary.org/b/id/10523374-L.jpg" alt="El Cuaderno de Noah"><h3>El Cuaderno de Noah</h3><p>La emotiva novela de Nicholas Sparks.</p><div class="stars" data-book="El Cuaderno de Noah"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div><textarea placeholder="Escribe tu comentario..." data-book="El Cuaderno de Noah"></textarea><button onclick="guardarReseña('El Cuaderno de Noah')">Guardar reseña</button></div>
+
+    <div class="card"><img src="https://covers.openlibrary.org/b/id/10523375-L.jpg" alt="Bajo la Misma Estrella"><h3>Bajo la Misma Estrella</h3><p>Una historia de amor juvenil y conmovedora.</p><div class="stars" data-book="Bajo la Misma Estrella"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div><textarea placeholder="Escribe tu comentario..." data-book="Bajo la Misma Estrella"></textarea><button onclick="guardarReseña('Bajo la Misma Estrella')">Guardar reseña</button></div>
+
+<div class="card">
+<img src="50t.webp" alt="50 Tons de Cinza">
+  <h3>50 Tons de Cinza</h3>
+  <p>La apasionante y polémica historia de E. L. James.</p>
+  <div class="stars" data-book="50 Tons de Cinza">
+    <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+  </div>
+  <textarea placeholder="Escribe tu comentario..." data-book="50 Tons de Cinza"></textarea>
+  <button onclick="guardarReseña('50 Tons de Cinza')">Guardar reseña</button>
+</div>
+    
+    </section>
+
+    <!-- Reseñas -->
+    <section id="reseñas">
+  <h2>Reseñas Guardadas</h2>
+
+      <div id="listaReseñas"></div>
+    </section>
+  </div>
+
+
+<!-- Sobre Jasmin -->
+<section id="sobre">
+  <h2>Sobre Jasmin</h2>
+  <p>
+    La Biblioteca de Jasmin nació con el propósito de compartir la pasión por la lectura,
+    especialmente las historias románticas que inspiran y emocionan. Aquí encontrarás
+    recomendaciones, reseñas y un catálogo cuidadosamente seleccionado para que cada lector
+    descubra nuevas emociones en cada página.
+  </p>
+</section>
+
+
+
+  <footer>
+    <p>&copy; 2026 Biblioteca de Jasmin - Todos los derechos reservados</p>
+  </footer>
+
+  <script>
+  // Estrelas
+  document.querySelectorAll('.stars').forEach(starsDiv => {
+    const stars = starsDiv.querySelectorAll('span');
+    stars.forEach((star, index) => {
+      star.addEventListener('click', () => {
+        stars.forEach((s, i) => {
+          s.classList.toggle('active', i <= index);
+        });
+        localStorage.setItem(starsDiv.dataset.book + "_rating", index + 1);
+      });
+    });
+  });
+
+  // Guardar reseñas
+  function guardarReseña(libro) {
+    const comentario = document.querySelector(`textarea[data-book="${libro}"]`).value;
+    const rating = localStorage.getItem(libro + "_rating") || "Sin calificación";
+    const reseñas = JSON.parse(localStorage.getItem("reseñas")) || [];
+    reseñas.push({ libro, comentario, rating });
+    localStorage.setItem("reseñas", JSON.stringify(reseñas));
+    document.querySelector(`textarea[data-book="${libro}"]`).value = "";
+    mostrarReseñas();
+  }
+
+  // Apagar todas as resenhas
+  function apagarTodasResenas() {
+    localStorage.removeItem("reseñas");
+    mostrarReseñas();
+  }
+
+  // Apagar uma resenha específica
+  function apagarResena(index) {
+    const reseñas = JSON.parse(localStorage.getItem("reseñas")) || [];
+    reseñas.splice(index, 1); // remove pelo índice
+    localStorage.setItem("reseñas", JSON.stringify(reseñas));
+    mostrarReseñas();
+  }
+
+  // Mostrar reseñas
+  function mostrarReseñas() {
+    const reseñas = JSON.parse(localStorage.getItem("reseñas")) || [];
+    const lista = document.getElementById("listaReseñas");
+    if (!lista) return;
+    lista.innerHTML = "";
+
+    // Botão único para apagar todas
+    if (reseñas.length > 0) {
+      const btnApagarTodas = document.createElement("button");
+      btnApagarTodas.textContent = "Apagar todas";
+      btnApagarTodas.style.background = "#ff4d4d";
+      btnApagarTodas.style.borderRadius = "20px";
+      btnApagarTodas.style.marginBottom = "1rem";
+      btnApagarTodas.onclick = apagarTodasResenas;
+      lista.appendChild(btnApagarTodas);
+    }
+
+    reseñas.forEach((r, i) => {
+      const div = document.createElement("div");
+      div.classList.add("card");
+      div.innerHTML = `
+        <h3>${r.libro}</h3>
+        <p>⭐ ${r.rating}</p>
+        <p>${r.comentario}</p>
+        <button style="background:#ff4d4d;border-radius:20px;" onclick="apagarResena(${i})">Apagar</button>
+      `;
+      lista.appendChild(div);
+    });
+  }
+  mostrarReseñas();
+
+  // Menu hamburguer
+  function toggleMenu() {
+    document.getElementById("menu").classList.toggle("active");
+  }
+
+  // Partículas em qualquer clique
+  document.addEventListener("click", e => {
+    for (let i = 0; i < 12; i++) {
+      const particle = document.createElement("span");
+      particle.classList.add("particle");
+
+      // Direções aleatórias
+      const x = (Math.random() - 0.5) * 200 + "px";
+      const y = (Math.random() - 0.5) * 200 + "px";
+
+      particle.style.setProperty("--x", x);
+      particle.style.setProperty("--y", y);
+
+      // Posição inicial no clique
+      particle.style.left = e.clientX + "px";
+      particle.style.top = e.clientY + "px";
+
+      // Cores variadas
+      const cores = ["#ff69b4", "#e48fb0", "#f2b6d0", "#ffd700", "#dda0dd"];
+      particle.style.background = cores[Math.floor(Math.random() * cores.length)];
+
+      document.body.appendChild(particle);
+
+      // Remover após animação
+      setTimeout(() => particle.remove(), 800);
+    }
+  });
+</script>
+</body>
+</html>
